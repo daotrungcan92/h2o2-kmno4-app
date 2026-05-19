@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b1e3f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Phiếu Tính Kết Quả H2O2 - KMnO4</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --panel: #fffdf8;
+      --ink: #1f1a17;
+      --muted: #6f6258;
+      --line: #d8c9b8;
+      --accent: #8b1e3f;
+      --accent-soft: #f8dde6;
+      --ok: #245c35;
+      --ok-soft: #e8f5eb;
+      --shadow: 0 18px 45px rgba(68, 41, 21, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Times New Roman", Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(139, 30, 63, 0.10), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(164, 118, 79, 0.12), transparent 28%),
+        var(--bg);
+      min-height: 100vh;
+      padding: 28px 16px 120px;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid rgba(122, 98, 81, 0.18);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 28px 28px 22px;
+      background:
+        linear-gradient(135deg, rgba(139, 30, 63, 0.09), rgba(139, 30, 63, 0.02)),
+        linear-gradient(180deg, #fffefb, #fdf7ee);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.12;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .body {
+      padding: 24px 28px 30px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .sticky-results {
+      position: sticky;
+      bottom: 14px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px;
+      margin-top: 4px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid rgba(122, 98, 81, 0.16);
+      box-shadow: 0 16px 36px rgba(31, 26, 23, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    .sticky-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .sticky-card .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sticky-card .value {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px 20px;
+      background: #fffdfa;
+    }
+
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .section p.note {
+      margin: -4px 0 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 18px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus {
+      outline: 2px solid rgba(139, 30, 63, 0.18);
+      border-color: var(--accent);
+    }
+
+    .equation {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fbf4ea;
+      border: 1px dashed var(--line);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .result {
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--ok-soft);
+      border: 1px solid rgba(36, 92, 53, 0.16);
+    }
+
+    .result .label {
+      display: block;
+      font-size: 14px;
+      color: #335740;
+      margin-bottom: 6px;
+    }
+
+    .result .value {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ok);
+      word-break: break-word;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #efe3d4;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .footnote {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .meta,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero {
+        padding-top: 22px;
+        padding-bottom: 18px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 16px;
+      }
+
+      .section h2 {
+        font-size: 20px;
+      }
+
+      .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .result .value {
+        font-size: 24px;
+      }
+
+      .sticky-results {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+        bottom: 10px;
+      }
+
+      .sticky-card {
+        padding: 8px 10px;
+      }
+
+      .sticky-card .value {
+        font-size: 18px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .app {
+        box-shadow: none;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sticky-results {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Hóa Phân Tích Thực Hành</p>
+      <h1>Phiếu Tính Kết Quả H2O2 bằng KMnO4</h1>
+      <p class="subtitle">Sinh viên chỉ cần nhập V1, V2, N(KMnO4) và C%(thực). Hệ thống sẽ tự động tính Vtb, N(H2O2), C% và phần trăm sai số.</p>
+    </section>
+
+    <section class="body">
+      <section class="section">
+        <h2>Thông tin</h2>
+        <div class="meta">
+          <div class="field">
+            <label for="studentName">Họ và tên</label>
+            <input id="studentName" type="text" placeholder="Nhập họ và tên" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="className">Lớp</label>
+            <input id="className" type="text" placeholder="Nhập lớp">
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>1. Ghi nhận số liệu</h2>
+        <p class="note">Nhập thể tích KMnO4 tiêu thụ trong 2 lần đo. Đơn vị: ml.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="v1">V1 (ml)</label>
+            <input id="v1" type="number" step="any" min="0" inputmode="decimal" placeholder="Ví dụ: 4.95">
+          </div>
+          <div class="field">
+            <label for="v2">V2 (ml)</label>
+            <input id="v2" type="number" step="any" min="0" inputmode="decimal" placeholder="Ví dụ: 5.05">
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>2. Tính thể tích trung bình</h2>
+        <div class="equation">Vtb = (V1 + V2) / 2</div>
+        <div class="result-grid" style="margin-top: 14px;">
+          <div class="result">
+            <span class="label">Vtb</span>
+            <span class="value" id="vtbOut">-- ml</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>3. Tính nồng độ đương lượng H2O2</h2>
+        <p class="note">Dữ liệu cố định: V(H2O2) = 5,00 ml; E(H2O2) = 17 g/đương lượng.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="nkmno4">N(KMnO4)</label>
+            <input id="nkmno4" type="number" step="any" min="0" inputmode="decimal" placeholder="Ví dụ: 0.1">
+          </div>
+          <div class="field">
+            <label for="vh2o2">V(H2O2) (ml)</label>
+            <input id="vh2o2" type="number" step="any" min="0" inputmode="decimal" value="5">
+          </div>
+        </div>
+        <div class="equation">N(H2O2) = N(KMnO4) x Vtb / V(H2O2)</div>
+        <div class="result-grid" style="margin-top: 14px;">
+          <div class="result">
+            <span class="label">N(H2O2)</span>
+            <span class="value" id="nh2o2Out">-- N</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>4. Tính nồng độ phần trăm H2O2</h2>
+        <div class="equation">C% = N(H2O2) x E(H2O2) / 10</div>
+        <div class="result-grid" style="margin-top: 14px;">
+          <div class="result">
+            <span class="label">C% (tính toán)</span>
+            <span class="value" id="cPercentOut">-- %</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. Tính phần trăm sai số</h2>
+        <p class="note">Nhập giá trị C%(thực) để đối chiếu. Ứng dụng sẽ hiện % sai số theo công thức: |C%(tính toán) - C%(thực)| / C%(thực) x 100.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="cReal">C%(thực)</label>
+            <input id="cReal" type="number" step="any" min="0" inputmode="decimal" placeholder="Ví dụ: 1.68">
+          </div>
+          <div class="field">
+            <label for="errorExplain">Giải thích nguyên nhân sai số (nếu có)</label>
+            <input id="errorExplain" type="text" placeholder="Ví dụ: đọc vạch chưa ngang tầm mắt">
+          </div>
+        </div>
+        <div class="result-grid" style="margin-top: 14px;">
+          <div class="result">
+            <span class="label">% Sai số</span>
+            <span class="value" id="errorOut">-- %</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>6. Nhận xét kết quả</h2>
+        <div class="equation" id="summaryOut">
+          Chưa đủ dữ liệu để đưa ra nhận xét.
+        </div>
+        <div class="toolbar">
+          <button class="primary" type="button" onclick="window.print()">In / Lưu PDF</button>
+          <button class="secondary" type="button" id="resetBtn">Nhập lại</button>
+        </div>
+        <p class="footnote">Lưu ý: công thức được xây dựng theo phiếu tính kết quả mà thầy cung cấp. Nếu thầy muốn đổi công thức tính N(H2O2) theo mẫu giáo trình khác, mình có thể chỉnh lại ngay trong app. Trên điện thoại, có thể mở menu trình duyệt và chọn "Thêm vào màn hình chính" để dùng nhanh như một app nhỏ.</p>
+      </section>
+
+      <section class="sticky-results" aria-label="Kết quả nhanh">
+        <div class="sticky-card">
+          <span class="label">Vtb</span>
+          <span class="value" id="stickyVtb">--</span>
+        </div>
+        <div class="sticky-card">
+          <span class="label">C% tính</span>
+          <span class="value" id="stickyC">--</span>
+        </div>
+        <div class="sticky-card">
+          <span class="label">% Sai số</span>
+          <span class="value" id="stickyError">--</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const fields = {
+      v1: document.getElementById("v1"),
+      v2: document.getElementById("v2"),
+      nkmno4: document.getElementById("nkmno4"),
+      vh2o2: document.getElementById("vh2o2"),
+      cReal: document.getElementById("cReal")
+    };
+
+    const outputs = {
+      vtb: document.getElementById("vtbOut"),
+      nh2o2: document.getElementById("nh2o2Out"),
+      cPercent: document.getElementById("cPercentOut"),
+      error: document.getElementById("errorOut"),
+      summary: document.getElementById("summaryOut")
+    };
+
+    const stickyOutputs = {
+      vtb: document.getElementById("stickyVtb"),
+      cPercent: document.getElementById("stickyC"),
+      error: document.getElementById("stickyError")
+    };
+
+    const resetBtn = document.getElementById("resetBtn");
+    const allInputs = document.querySelectorAll("input");
+    const eqWeight = 17;
+
+    function num(value) {
+      const parsed = parseFloat(value);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function formatValue(value, digits = 4) {
+      if (!Number.isFinite(value)) return "--";
+      return value.toFixed(digits).replace(/\.?0+$/, "");
+    }
+
+    function updateApp() {
+      const v1 = num(fields.v1.value);
+      const v2 = num(fields.v2.value);
+      const nkmno4 = num(fields.nkmno4.value);
+      const vh2o2 = num(fields.vh2o2.value);
+      const cReal = num(fields.cReal.value);
+
+      let vtb = null;
+      let nh2o2 = null;
+      let cPercent = null;
+      let errorPercent = null;
+
+      if (v1 !== null && v2 !== null) {
+        vtb = (v1 + v2) / 2;
+      }
+
+      if (vtb !== null && nkmno4 !== null && vh2o2 !== null && vh2o2 !== 0) {
+        nh2o2 = (nkmno4 * vtb) / vh2o2;
+      }
+
+      if (nh2o2 !== null) {
+        cPercent = (nh2o2 * eqWeight) / 10;
+      }
+
+      if (cPercent !== null && cReal !== null && cReal !== 0) {
+        errorPercent = (Math.abs(cPercent - cReal) / cReal) * 100;
+      }
+
+      outputs.vtb.textContent = vtb === null ? "-- ml" : `${formatValue(vtb, 3)} ml`;
+      outputs.nh2o2.textContent = nh2o2 === null ? "-- N" : `${formatValue(nh2o2, 4)} N`;
+      outputs.cPercent.textContent = cPercent === null ? "-- %" : `${formatValue(cPercent, 3)} %`;
+      outputs.error.textContent = errorPercent === null ? "-- %" : `${formatValue(errorPercent, 2)} %`;
+      stickyOutputs.vtb.textContent = vtb === null ? "--" : formatValue(vtb, 3);
+      stickyOutputs.cPercent.textContent = cPercent === null ? "--" : formatValue(cPercent, 3);
+      stickyOutputs.error.textContent = errorPercent === null ? "--" : formatValue(errorPercent, 2);
+
+      if (cPercent === null) {
+        outputs.summary.textContent = "Chưa đủ dữ liệu để đưa ra nhận xét.";
+        return;
+      }
+
+      let summary = `Vtb = ${formatValue(vtb, 3)} ml; N(H2O2) = ${formatValue(nh2o2, 4)} N; C% tính toán = ${formatValue(cPercent, 3)}%.`;
+
+      if (errorPercent !== null) {
+        summary += ` C%(thực) = ${formatValue(cReal, 3)}%; sai số = ${formatValue(errorPercent, 2)}%.`;
+      }
+
+      outputs.summary.textContent = summary;
+    }
+
+    allInputs.forEach((input) => {
+      input.addEventListener("input", updateApp);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      allInputs.forEach((input) => {
+        if (input.id === "vh2o2") {
+          input.value = "5";
+        } else {
+          input.value = "";
+        }
+      });
+      updateApp();
+    });
+
+    updateApp();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

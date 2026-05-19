@@ -1,0 +1,17 @@
+﻿{
+  "name": "Tính kết quả H2O2 - KMnO4",
+  "short_name": "Tính H2O2",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#8b1e3f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
+
