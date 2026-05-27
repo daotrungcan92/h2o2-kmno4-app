@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="site.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>Phiếu Tính Kết Quả H2O2 - KMnO4</title>
+  <title>Phiếu Tính Kết Quả H₂O₂ - KMnO₄</title>
   <style>
     :root {
       --bg: #f6f1e8;
@@ -259,6 +259,12 @@
       line-height: 1.5;
     }
 
+    sub {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: sub;
+    }
+
     @media (max-width: 760px) {
       .meta,
       .grid {
@@ -346,8 +352,8 @@
   <main class="app">
     <section class="hero">
       <p class="eyebrow">Hóa Phân Tích Thực Hành</p>
-      <h1>Phiếu Tính Kết Quả H2O2 bằng KMnO4</h1>
-      <p class="subtitle">Sinh viên chỉ cần nhập V1, V2, N(KMnO4) và C%(thực). Hệ thống sẽ tự động tính Vtb, N(H2O2), C% và phần trăm sai số.</p>
+      <h1>Phiếu Tính Kết Quả H<sub>2</sub>O<sub>2</sub> bằng KMnO<sub>4</sub></h1>
+      <p class="subtitle">Sinh viên chỉ cần nhập V1, V2, N(KMnO<sub>4</sub>) và C%(thực). Hệ thống sẽ tự động tính Vtb, N(H<sub>2</sub>O<sub>2</sub>), C% và phần trăm sai số.</p>
     </section>
 
     <section class="body">
@@ -367,7 +373,7 @@
 
       <section class="section">
         <h2>1. Ghi nhận số liệu</h2>
-        <p class="note">Nhập thể tích KMnO4 tiêu thụ trong 2 lần đo. Đơn vị: ml.</p>
+        <p class="note">Nhập thể tích KMnO<sub>4</sub> tiêu thụ trong 2 lần đo. Đơn vị: ml.</p>
         <div class="grid">
           <div class="field">
             <label for="v1">V1 (ml)</label>
@@ -392,30 +398,30 @@
       </section>
 
       <section class="section">
-        <h2>3. Tính nồng độ đương lượng H2O2</h2>
-        <p class="note">Dữ liệu cố định: V(H2O2) = 5,00 ml; E(H2O2) = 17 g/đương lượng.</p>
+        <h2>3. Tính nồng độ đương lượng H<sub>2</sub>O<sub>2</sub></h2>
+        <p class="note">Dữ liệu cố định: V(H<sub>2</sub>O<sub>2</sub>) = 5,00 ml; E(H<sub>2</sub>O<sub>2</sub>) = 17 g/đương lượng.</p>
         <div class="grid">
           <div class="field">
-            <label for="nkmno4">N(KMnO4)</label>
+            <label for="nkmno4">N(KMnO<sub>4</sub>)</label>
             <input id="nkmno4" type="number" step="any" min="0" inputmode="decimal" placeholder="Ví dụ: 0.1">
           </div>
           <div class="field">
-            <label for="vh2o2">V(H2O2) (ml)</label>
+            <label for="vh2o2">V(H<sub>2</sub>O<sub>2</sub>) (ml)</label>
             <input id="vh2o2" type="number" step="any" min="0" inputmode="decimal" value="5">
           </div>
         </div>
-        <div class="equation">N(H2O2) = N(KMnO4) x Vtb / V(H2O2)</div>
+        <div class="equation">N(H<sub>2</sub>O<sub>2</sub>) = N(KMnO<sub>4</sub>) x Vtb / V(H<sub>2</sub>O<sub>2</sub>)</div>
         <div class="result-grid" style="margin-top: 14px;">
           <div class="result">
-            <span class="label">N(H2O2)</span>
+            <span class="label">N(H<sub>2</sub>O<sub>2</sub>)</span>
             <span class="value" id="nh2o2Out">-- N</span>
           </div>
         </div>
       </section>
 
       <section class="section">
-        <h2>4. Tính nồng độ phần trăm H2O2</h2>
-        <div class="equation">C% = N(H2O2) x E(H2O2) / 10</div>
+        <h2>4. Tính nồng độ phần trăm H<sub>2</sub>O<sub>2</sub></h2>
+        <div class="equation">C% = N(H<sub>2</sub>O<sub>2</sub>) x E(H<sub>2</sub>O<sub>2</sub>) / 10</div>
         <div class="result-grid" style="margin-top: 14px;">
           <div class="result">
             <span class="label">C% (tính toán)</span>
@@ -454,7 +460,7 @@
           <button class="primary" type="button" onclick="window.print()">In / Lưu PDF</button>
           <button class="secondary" type="button" id="resetBtn">Nhập lại</button>
         </div>
-        <p class="footnote">Lưu ý: công thức được xây dựng theo phiếu tính kết quả mà thầy cung cấp. Nếu thầy muốn đổi công thức tính N(H2O2) theo mẫu giáo trình khác, mình có thể chỉnh lại ngay trong app. Trên điện thoại, có thể mở menu trình duyệt và chọn "Thêm vào màn hình chính" để dùng nhanh như một app nhỏ.</p>
+        <p class="footnote">Lưu ý: công thức được xây dựng theo phiếu tính kết quả mà thầy cung cấp. Nếu thầy muốn đổi công thức tính N(H<sub>2</sub>O<sub>2</sub>) theo mẫu giáo trình khác, mình có thể chỉnh lại ngay trong app. Trên điện thoại, có thể mở menu trình duyệt và chọn "Thêm vào màn hình chính" để dùng nhanh như một app nhỏ.</p>
       </section>
 
       <section class="sticky-results" aria-label="Kết quả nhanh">
@@ -552,13 +558,13 @@
         return;
       }
 
-      let summary = `Vtb = ${formatValue(vtb, 3)} ml; N(H2O2) = ${formatValue(nh2o2, 4)} N; C% tính toán = ${formatValue(cPercent, 3)}%.`;
+      let summary = `Vtb = ${formatValue(vtb, 3)} ml; N(H<sub>2</sub>O<sub>2</sub>) = ${formatValue(nh2o2, 4)} N; C% tính toán = ${formatValue(cPercent, 3)}%.`;
 
       if (errorPercent !== null) {
         summary += ` C%(thực) = ${formatValue(cReal, 3)}%; sai số = ${formatValue(errorPercent, 2)}%.`;
       }
 
-      outputs.summary.textContent = summary;
+      outputs.summary.innerHTML = summary;
     }
 
     allInputs.forEach((input) => {
